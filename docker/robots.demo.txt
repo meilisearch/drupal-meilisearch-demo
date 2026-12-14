@@ -1,6 +1,6 @@
 
-# Meili Kitchen: every filter, search and page combination of /recipes is
-# its own URL, so a crawler that follows them never runs out. The plain
-# /recipes page and the recipe pages stay crawlable.
-User-agent: *
-Disallow: /recipes?
+# Meili Kitchen: the /recipes filter and search URLs stay crawlable on purpose.
+# Google indexed thousands of them before the demo sent noindex; it drops them
+# only after it fetches each one again and sees the X-Robots-Tag header, and a
+# robots.txt block would stop it from ever doing so. Block /recipes? again once
+# Search Console no longer lists these URLs as indexed.

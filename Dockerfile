@@ -35,6 +35,9 @@ RUN cp docker/php/demo.ini /usr/local/etc/php/conf.d/zz-demo.ini \
  && a2enmod headers
 # Drupal core ships web/robots.txt; add the demo's own rules to it.
 RUN cat docker/robots.demo.txt >> web/robots.txt
+# Temporary: lists the demo URLs Google still has indexed, dated today, so it
+# fetches them again and sees their noindex header.
+RUN cp docker/sitemap-deindex.xml web/sitemap-deindex.xml
 COPY web/modules/custom /opt/drupal/web/modules/custom
 COPY web/themes/custom /opt/drupal/web/themes/custom
 
